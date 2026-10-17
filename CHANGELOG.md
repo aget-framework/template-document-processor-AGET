@@ -5,6 +5,19 @@ All notable changes to template-document-processor-AGET will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.37.0] - 2026-10-17
+
+### Changed
+- Wind-down health reports TIMEOUT separately from ERROR; set `AGET_WIND_DOWN_HEALTH_TIMEOUT` to an integer from 1 through 3600 seconds (default 120, with visible fallback for invalid values). TIMEOUT records an incomplete health observation and does not by itself fail session close.
+- Tests clear inherited Git repository-location variables, including `GIT_CONFIG`, before collection and stop Git repository discovery at the temporary directory root. Regression tests cover both behaviors.
+- Advanced the template's framework identity, canonical-specification reference, README version mentions and migration history to v3.37.0.
+
+This template ships no CI workflow.
+
+For framework changes, see the [core v3.37.0 release notes](https://github.com/aget-framework/aget/blob/v3.37.0/release-notes/v3.37.0.md).
+
+Not in this release: The repaired close-authorization guard deferred from v3.36.0 is deferred again; see the core v3.37.0 release notes.
+
 ## [3.36.0] - 2026-10-10 - "Fleet migration kit for supervisors"
 
 ### Changed
