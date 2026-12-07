@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.39.0] - 2026-12-07
+
+### Added
+- `scripts/capture_friction.py` (sha256 `a2449eb77c68d6d3b9458ab75153ca6a896dfda3dbc9adbe8304ca27ece0e6ab`) records a marked friction report verbatim in `sessions/friction_captures.md` under a durable capture ID, and `scripts/friction_review_ext.py` (sha256 `cfb007060596ce42934b5e3ab1662126063b0f7321b6dc0dda73754691629aa2`) sorts a capture by its ID and ranks a supervisor's members. The two files are copied together.
+- `.claude/settings.json` wires the capture hook (one `UserPromptSubmit` command) and `.claude/skills/aget-record-friction/SKILL.md` ships the sorting skill. This template's `.gitignore` does not list `.claude/settings.json` and is unchanged.
+- Advanced the template's framework version (`.aget/version.json`, `AGENTS.md`, `README.md`) and migration history from v3.38.0 to v3.39.0.
+
+For framework changes, see the [core v3.39.0 release notes](https://github.com/aget-framework/aget/blob/v3.39.0/release-notes/v3.39.0.md).
+
 All notable changes to template-document-processor-AGET will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
