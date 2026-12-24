@@ -1,20 +1,20 @@
 # template-document-processor-AGET
 
-**Version**: v3.40.1
-**Framework**: [AGET v3.40.1](https://github.com/aget-framework/aget)
+**Version**: v3.40.2
+**Framework**: [AGET v3.40.2](https://github.com/aget-framework/aget)
 
 > **Status**: 🟡 DORMANT (stable template - v2.8.0 released 2025-11-03)
 >
 > Production-ready template. Activated when new document processing agents are needed.
 
 **Template Version**: 2.8.0
-**AGET Framework**: v3.40.1
+**AGET Framework**: v3.40.2
 **Type**: AGET Template (specialized from worker template)
 **Domain**: Document Processing
 
 A production-ready template for creating document processing agents with LLM pipelines, security protocols, format preservation, and multi-provider support.
 
-**Note**: This template was originally derived from `template-worker-aget` v2.7.0 with specialized document processing capabilities. Template version (v2.8.0) tracks template-specific features independently from the AGET framework version, which is currently v3.40.1.
+**Note**: This template was originally derived from `template-worker-aget` v2.7.0 with specialized document processing capabilities. Template version (v2.8.0) tracks template-specific features independently from the AGET framework version, which is currently v3.40.2.
 
 ## Overview
 
@@ -38,8 +38,20 @@ This template is based on **L208: Document Processing Agent Template Pattern**, 
 
 ### 1. Clone Template
 
+Once, a Python environment with the two packages the checks need:
+
 ```bash
-gh repo clone aget-framework/template-document-processor-AGET my-document-agent
+python3 -m venv ~/.venvs/aget
+source ~/.venvs/aget/bin/activate
+python3 -m pip install pytest pyyaml
+```
+
+In every new terminal window, run the `source` line again first.
+
+Fetch the template:
+
+```bash
+git clone https://github.com/aget-framework/template-document-processor-AGET my-document-agent
 cd my-document-agent
 ```
 
@@ -47,13 +59,7 @@ cd my-document-agent
 
 Update these files:
 
-**`.aget/version.json`**:
-```json
-{
-  "agent_name": "my-document-agent",
-  "domain": "your-domain"
-}
-```
+**`.aget/version.json`**: change `"agent_name"` to `"my-document-agent"` and keep every other line.
 
 **`configs/validation_rules.yaml`**:
 ```yaml
@@ -90,10 +96,19 @@ python3 -m pytest tests/ -v
 
 ### 5. Deploy
 
+First make an empty private repository, then connect the folder to it. `NEW_REPOSITORY_URL` stands for its address:
+
 ```bash
-git remote set-url origin <your-repo-url>
-git add .
-git commit -m "feat: Initialize from template-document-processor-AGET v2.7.0"
+git remote remove origin
+git remote add origin NEW_REPOSITORY_URL
+git status --short
+```
+
+Look at the list: keys and private files stay out of Git. Add what belongs in the commit by name, for example:
+
+```bash
+git add .aget/version.json AGENTS.md configs/
+git commit -m "feat: Initialize from template-document-processor-AGET"
 git push -u origin main
 ```
 
@@ -208,10 +223,12 @@ The template provides 17 operational tools (15 scripts + 2 helper tools):
 Template includes 30 contract tests (100% passing):
 
 ```bash
-# Run all tests
 python3 -m pytest tests/ -v
+```
 
-# Run specific test category
+One category only:
+
+```bash
 python3 -m pytest tests/test_processing.py -v
 ```
 
@@ -219,11 +236,15 @@ Test coverage:
 - **Smoke tests** (20 tests): All 20 modules tested
 - **Integration tests** (10 tests): End-to-end workflows, script integration, contract validation
 
-```bash
-# Run smoke tests only
-python3 tests/smoke_test.py
+Run smoke tests only:
 
-# Run integration tests only
+```bash
+python3 tests/smoke_test.py
+```
+
+Run integration tests only:
+
+```bash
 python3 tests/test_integration.py
 ```
 
@@ -232,20 +253,28 @@ python3 tests/test_integration.py
 Two helper tools are provided for template users:
 
 **Analyze Agent Fit**:
-```bash
-# Check if use case fits this template
-python3 .aget/tools/analyze_agent_fit.py "Process legal contracts and extract structured data"
+Check if use case fits this template:
 
-# Interactive mode
+```bash
+python3 .aget/tools/analyze_agent_fit.py "Process legal contracts and extract structured data"
+```
+
+Interactive mode:
+
+```bash
 python3 .aget/tools/analyze_agent_fit.py --interactive
 ```
 
 **Instantiate Template**:
-```bash
-# Create new agent from template
-python3 .aget/tools/instantiate_template.py invoice-processor ~/github/invoice-processor-AGET
+Create new agent from template:
 
-# Verify instantiation
+```bash
+python3 .aget/tools/instantiate_template.py invoice-processor ~/github/invoice-processor-AGET
+```
+
+Verify instantiation:
+
+```bash
 python3 .aget/tools/instantiate_template.py --check ~/github/invoice-processor-AGET
 ```
 
@@ -255,10 +284,10 @@ python3 .aget/tools/instantiate_template.py --check ~/github/invoice-processor-A
 
 This template uses dual versioning:
 - **Template Version** (v2.8.0): Template-specific features and enhancements
-- **AGET Framework** (v3.40.1): Framework compliance version
+- **AGET Framework** (v3.40.2): Framework compliance version
 
 **Template v2.8.0** tracks format preservation capabilities added to this specialized template.
-**AGET v3.40.1** indicates compliance with AGET framework standards and the base worker template.
+**AGET v3.40.2** indicates compliance with AGET framework standards and the base worker template.
 
 ---
 
@@ -305,4 +334,4 @@ Copyright 2025 AGET Framework Contributors
 
 *Generated by AGET v2.7.0*
 
-AGET version: 3.40.1
+AGET version: 3.40.2

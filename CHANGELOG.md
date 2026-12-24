@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.40.2] - 2026-12-24
+
+### Changed
+
+- `README.md`: the Quick Start names the packages the checks need.
+- `.gitignore`: `.env` variants, common key files and the backups of the Claude settings are left out of Git.
+- Advanced the template's framework version from v3.40.1 to v3.40.2.
+
+### Fixed
+
+- `scripts/permission_cleanup.py`: a second run on the same day keeps the first backup of your settings.
+
+For framework changes, see the [core v3.40.2 release notes](https://github.com/aget-framework/aget/blob/v3.40.2/release-notes/v3.40.2.md).
+
 ## [3.40.1] - 2026-12-23
 
 ### Changed

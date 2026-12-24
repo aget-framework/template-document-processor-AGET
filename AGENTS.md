@@ -1,7 +1,7 @@
 # Agent Configuration
 
-@aget-version: 3.40.1
-@aget-canonical-specs: https://github.com/aget-framework/aget/tree/v3.40.1/specs — reliance-only conformance (D-1, 2026-07-04): this template runs the version's features; specs are canonical-referenced, not copied locally
+@aget-version: 3.40.2
+@aget-canonical-specs: https://github.com/aget-framework/aget/tree/v3.40.2/specs — reliance-only conformance (D-1, 2026-07-04): this template runs the version's features; specs are canonical-referenced, not copied locally
 
 ## Agent Compatibility
 This configuration follows the AGENTS.md open-source standard for universal agent configuration.
@@ -185,7 +185,8 @@ cd my-new-doc-agent
 python3 -m pytest tests/ -v
 
 # Deploy
-git remote set-url origin <your-repo-url>
+git remote remove origin
+git remote add origin <your-repo-url>
 git push -u origin main
 ```
 
