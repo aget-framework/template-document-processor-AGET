@@ -1,7 +1,7 @@
 # Agent Configuration
 
-@aget-version: 3.41.0
-@aget-canonical-specs: https://github.com/aget-framework/aget/tree/v3.41.0/specs — reliance-only conformance (D-1, 2026-07-04): this template runs the version's features; specs are canonical-referenced, not copied locally
+@aget-version: 3.41.1
+@aget-canonical-specs: https://github.com/aget-framework/aget/tree/v3.41.1/specs — reliance-only conformance (D-1, 2026-07-04): this template runs the version's features; specs are canonical-referenced, not copied locally
 
 ## Agent Compatibility
 This configuration follows the AGENTS.md open-source standard for universal agent configuration.
@@ -221,7 +221,7 @@ Standard AGET session protocols:
 ### Wind Down
 ```bash
 # Standard wind down protocol
-# Creates session notes, commits changes
+# Creates session notes (open steps as bullets under ## Pending Work), commits changes
 ```
 
 ### Sign Off
